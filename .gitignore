@@ -1,0 +1,18 @@
+# Never commit credentials
+config.yaml
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Agent runtime state
+.configstash/
+
+# OS
+.DS_Store

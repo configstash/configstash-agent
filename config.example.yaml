@@ -1,0 +1,29 @@
+api_url: http://localhost:8000
+agent_token: cst_agent_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+devices:
+  - name: "Office MikroTik"
+    device_id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    host: 192.168.88.1
+    device_type: mikrotik_routeros
+    username: admin
+    password: "mypassword"
+    port: 22
+
+  - name: "WAN Router"
+    device_id: "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy"
+    host: 192.168.88.2
+    device_type: ubiquiti_edgerouter
+    username: ubnt
+    password: "ubnt"
+    port: 22
+
+  - name: "Core Switch"
+    device_id: "zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz"
+    host: 192.168.88.3
+    device_type: ubiquiti_edgeswitch
+    username: ubnt
+    password: "ubnt"
+    port: 22
+
+schedule: "0 */6 * * *"  # every 6 hours

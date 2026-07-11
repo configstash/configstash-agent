@@ -1,0 +1,14 @@
+services:
+  agent:
+    build: .
+    restart: unless-stopped
+    volumes:
+      # Persist agent state (config, pending backups, logs)
+      - agent_data:/home/agent/.configstash
+      # Your config — copy config.example.yaml to config.yaml and edit it first
+      - ./config.yaml:/home/agent/.configstash/config.yaml:ro
+    # Uncomment on Linux if your devices are only reachable from the host network:
+    # network_mode: host
+
+volumes:
+  agent_data:
