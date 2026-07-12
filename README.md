@@ -15,7 +15,7 @@ over outbound HTTPS, authenticated with an agent token. No inbound ports needed.
 ### 1. Install (30 sec)
 
 ```bash
-pip install git+https://github.com/configstash/configstash-agent.git
+pip install configstash-agent
 ```
 
 ### 2. Get an agent token (1 min)
