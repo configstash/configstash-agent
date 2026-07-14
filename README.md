@@ -100,6 +100,27 @@ docker compose up -d
 On Linux, uncomment `network_mode: host` in `docker-compose.yml` if your
 devices aren't reachable from the container network.
 
+## What gets uploaded (and what never does)
+
+Device credentials never leave this machine — they live only in
+`~/.configstash/config.yaml` and are used for outbound SSH to your devices.
+The only thing sent to the API is config text, and by default it is
+sanitized first:
+
+- **Secrets are masked.** Passwords, pre-shared keys, SNMP communities and
+  similar values are replaced with `**REDACTED**` before upload. RouterOS
+  `/export` already omits sensitive fields; EdgeOS / EdgeSwitch output prints
+  them in clear text, so this matters.
+- **Public IPs are pseudonymized.** Globally routable addresses become stable
+  `EXT-IP-xxxxxx` tokens derived from a salt stored only on this machine
+  (`~/.configstash/ip_salt`). The same address always maps to the same token,
+  so diffs stay meaningful — but your public addresses are never stored in
+  the cloud. Private ranges (`10.x`, `192.168.x`, …) are kept as-is.
+
+Both passes can be disabled in `config.yaml` (`sanitize_secrets`,
+`sanitize_public_ips`) if you prefer verbatim backups — see
+[config.example.yaml](config.example.yaml) for the trade-off.
+
 ## Notes
 
 - Failed uploads are queued in `~/.configstash/pending/` and retried on the

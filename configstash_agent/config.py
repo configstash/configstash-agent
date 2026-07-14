@@ -28,6 +28,11 @@ class AgentConfig:
     agent_token: str
     devices: list[DeviceConfig] = field(default_factory=list)
     schedule: str = "0 */6 * * *"
+    # Mask passwords/PSKs and public IPs in configs before upload.
+    # Opting out means secrets in device output (e.g. EdgeOS pre-shared keys)
+    # are stored in the cloud verbatim.
+    sanitize_secrets: bool = True
+    sanitize_public_ips: bool = True
 
 
 def load_config(path: str = CONFIG_PATH) -> AgentConfig:
@@ -52,6 +57,8 @@ def load_config(path: str = CONFIG_PATH) -> AgentConfig:
         agent_token=data["agent_token"],
         devices=devices,
         schedule=data.get("schedule", "0 */6 * * *"),
+        sanitize_secrets=bool(data.get("sanitize_secrets", True)),
+        sanitize_public_ips=bool(data.get("sanitize_public_ips", True)),
     )
 
 

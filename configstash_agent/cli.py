@@ -27,6 +27,7 @@ from configstash_agent.config import (
     ensure_dirs,
     load_config,
 )
+from configstash_agent.sanitizer import sanitize_config
 from configstash_agent.scheduler import run_on_schedule
 from configstash_agent.sender import ApiSender
 
@@ -181,6 +182,19 @@ def _run_once(config: AgentConfig, *, dry_run: bool = False) -> dict:
             continue
 
         _ok(f"[{device.name}] Collected {result.lines} lines")
+
+        if config.sanitize_secrets or config.sanitize_public_ips:
+            sanitized = sanitize_config(
+                result.config,
+                mask_secrets=config.sanitize_secrets,
+                mask_public_ips=config.sanitize_public_ips,
+            )
+            result.config = sanitized.config
+            if sanitized.secrets_masked or sanitized.ips_masked:
+                _ok(
+                    f"[{device.name}] Sanitized: {sanitized.secrets_masked} secret(s), "
+                    f"{sanitized.ips_masked} public IP(s) masked"
+                )
 
         if dry_run:
             _log(f"[{device.name}] Dry run — not sending to API")

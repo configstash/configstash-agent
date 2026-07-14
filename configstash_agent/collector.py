@@ -1,4 +1,5 @@
 import logging
+import re
 from dataclasses import dataclass
 
 from configstash_agent.config import DeviceConfig
@@ -11,6 +12,26 @@ _DEVICE_COMMANDS: dict[str, str] = {
     "ubiquiti_edgeswitch": "show running-config",
     "ubiquiti_unifiswitch": "show running-config",
 }
+
+# Volatile lines that change on every export with no config change. Left in,
+# they would make each backup hash as "changed" (spurious saves + alerts).
+# RouterOS: "# 2026-07-14 10:00:00 by RouterOS 7.15" header (also device time).
+# EdgeSwitch/UniFi running-config headers: uptime / SNTP time comment lines.
+_VOLATILE_LINE_RES: dict[str, list[re.Pattern[str]]] = {
+    "mikrotik_routeros": [re.compile(r"^#[^\n]*by RouterOS[^\n]*\n?", re.MULTILINE)],
+    "ubiquiti_edgeswitch": [
+        re.compile(r"^![^\n]*(?:Up Time|Current Time|Synchronized Time)[^\n]*\n?", re.MULTILINE),
+    ],
+    "ubiquiti_unifiswitch": [
+        re.compile(r"^![^\n]*(?:Up Time|Current Time|Synchronized Time)[^\n]*\n?", re.MULTILINE),
+    ],
+}
+
+
+def _strip_volatile_lines(config: str, device_type: str) -> str:
+    for pattern in _VOLATILE_LINE_RES.get(device_type, []):
+        config = pattern.sub("", config)
+    return config
 
 
 @dataclass
@@ -51,6 +72,8 @@ def collect_device(device: DeviceConfig) -> CollectResult:
 
         with ConnectHandler(**conn_params) as conn:
             config = conn.send_command(command, read_timeout=60)
+
+        config = _strip_volatile_lines(config, device.device_type)
 
         lines = len(config.splitlines())
         return CollectResult(

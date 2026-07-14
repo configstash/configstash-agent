@@ -27,3 +27,13 @@ devices:
     port: 22
 
 schedule: "0 */6 * * *"  # every 6 hours
+
+# Sanitization — applied to configs before upload (both default to true).
+# sanitize_secrets: masks passwords, pre-shared keys, SNMP communities etc.
+#   (RouterOS /export already omits them; EdgeOS/EdgeSwitch output does not!)
+# sanitize_public_ips: replaces globally routable IPs with stable EXT-IP-xxxxxx
+#   pseudonyms so your public addresses are never stored in the cloud.
+#   Private ranges (10.x, 192.168.x, ...) are kept as-is.
+# Disabling either means that data is stored verbatim on ConfigStash servers.
+sanitize_secrets: true
+sanitize_public_ips: true
