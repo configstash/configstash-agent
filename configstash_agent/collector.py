@@ -11,6 +11,16 @@ _DEVICE_COMMANDS: dict[str, str] = {
     "ubiquiti_edgerouter": "show configuration",
     "ubiquiti_edgeswitch": "show running-config",
     "ubiquiti_unifiswitch": "show running-config",
+    "cisco_ios": "show running-config",
+    "cisco_xe": "show running-config",
+    "cisco_nxos": "show running-config",
+    "cisco_asa": "show running-config",
+    "fortinet": "show full-configuration",
+    "hp_procurve": "show running-config",
+    "juniper_junos": "show configuration",
+    "paloalto_panos": "show config running",
+    "arista_eos": "show running-config",
+    "linux": "cat /etc/network/interfaces",
 }
 
 # Volatile lines that change on every export with no config change. Left in,
@@ -25,6 +35,48 @@ _VOLATILE_LINE_RES: dict[str, list[re.Pattern[str]]] = {
     "ubiquiti_unifiswitch": [
         re.compile(r"^![^\n]*(?:Up Time|Current Time|Synchronized Time)[^\n]*\n?", re.MULTILINE),
     ],
+    "cisco_ios": [
+        re.compile(r"^! Last configuration change at [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^! NVRAM config last updated at [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^! No configuration change since last restart[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^Current configuration : \d+ bytes\n?", re.MULTILINE),
+        re.compile(r"^ntp clock-period \d+\n?", re.MULTILINE),
+    ],
+    "cisco_xe": [
+        re.compile(r"^! Last configuration change at [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^! NVRAM config last updated at [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^Current configuration : \d+ bytes\n?", re.MULTILINE),
+        re.compile(r"^ntp clock-period \d+\n?", re.MULTILINE),
+    ],
+    "cisco_nxos": [
+        re.compile(r"^!Time:[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^!Running configuration last done at:[^\n]*\n?", re.MULTILINE),
+    ],
+    "cisco_asa": [
+        re.compile(r"^: Written by [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^: Saved\n?", re.MULTILINE),
+        re.compile(r"^ASA Version [^\n]*\n?", re.MULTILINE),
+    ],
+    "fortinet": [
+        re.compile(r"^#config-version=[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^#conf_file_ver=[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^#buildno=[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^#global_vdom=[^\n]*\n?", re.MULTILINE),
+    ],
+    "hp_procurve": [
+        re.compile(r"^; [A-Z].*Configuration Editor;[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^; Created on release[^\n]*\n?", re.MULTILINE),
+    ],
+    "juniper_junos": [
+        re.compile(r"^## Last commit:[^\n]*\n?", re.MULTILINE),
+        re.compile(r"^## Last changed:[^\n]*\n?", re.MULTILINE),
+    ],
+    "paloalto_panos": [],
+    "arista_eos": [
+        re.compile(r"^! Last configuration change at [^\n]*\n?", re.MULTILINE),
+        re.compile(r"^! Startup-config last modified at [^\n]*\n?", re.MULTILINE),
+    ],
+    "linux": [],
 }
 
 

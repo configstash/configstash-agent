@@ -35,8 +35,12 @@ REDACTED = "**REDACTED**"
 # encryption levels ("password 7 abcdef").
 _KEYWORD_RE = re.compile(
     r"(?P<key>\b(?:pre-shared-secret|shared-secret|plaintext-password|"
-    r"encrypted-password|password|passphrase|authentication-key|wpa-psk|"
-    r"server\s+key|community|secret)\b)"
+    r"encrypted-password|enable\s+secret|enable\s+password|"
+    r"password|passphrase|authentication-key|wpa-psk|"
+    r"server\s+key|community|secret|"
+    r"snmp-server\s+community|key-string|key-hash|"
+    r"set\s+passwd|set\s+password|set\s+private-key|set\s+psksecret|"
+    r"set\s+phash|set\s+md5-key|set\s+auth-password-l1|set\s+auth-password-l2)\b)"
     r"(?P<sep>[^\S\n]+(?:[0-7][^\S\n]+)?)"
     r"(?P<val>\"[^\"]*\"|'[^']*'|\S+)",
     re.IGNORECASE,

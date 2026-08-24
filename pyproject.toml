@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "configstash-agent"
-version = "0.2.0"
-description = "Lightweight agent that backs up network device configs (MikroTik, Ubiquiti) to ConfigStash"
+version = "0.3.0"
+description = "Lightweight agent that backs up network device configs to ConfigStash"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -19,6 +19,11 @@ keywords = [
   "ubiquiti",
   "edgerouter",
   "unifi",
+  "cisco",
+  "fortigate",
+  "juniper",
+  "arista",
+  "paloalto",
   "config-backup",
   "netmiko",
 ]

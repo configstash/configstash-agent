@@ -1,8 +1,9 @@
 # ConfigStash Agent
 
 A small on-premise collector that backs up your network device configs
-(MikroTik RouterOS, Ubiquiti EdgeRouter/EdgeSwitch/UniFi Switch) to your
-ConfigStash server.
+to your ConfigStash server. Supports Cisco IOS/IOS-XE/NX-OS/ASA, FortiGate,
+Juniper JunOS, Palo Alto PAN-OS, Arista EOS, Aruba/HPE ProCurve, MikroTik
+RouterOS, and Ubiquiti EdgeRouter/EdgeSwitch/UniFi Switch.
 
 **Your device credentials never leave your network.** The agent connects to
 devices over SSH locally and pushes only the resulting config text to the API
@@ -42,7 +43,7 @@ devices:
   - name: "Office MikroTik"
     device_id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"   # from the web UI
     host: 192.168.88.1
-    device_type: mikrotik_routeros    # mikrotik_routeros | ubiquiti_edgerouter | ubiquiti_edgeswitch | ubiquiti_unifiswitch
+    device_type: mikrotik_routeros    # see supported device types below
     username: admin
     password: "your-ssh-password"
     port: 22
@@ -67,6 +68,27 @@ configstash-agent install-service   # auto-start on boot (systemd / launchd)
 
 By default backups run every 6 hours (`schedule: "0 */6 * * *"` — standard
 cron syntax, edit in config.yaml) with a heartbeat every 5 minutes.
+
+## Supported device types
+
+| `device_type` | Vendor | Backup command |
+|---|---|---|
+| `mikrotik_routeros` | MikroTik RouterOS | `/export` |
+| `ubiquiti_edgerouter` | Ubiquiti EdgeRouter | `show configuration` |
+| `ubiquiti_edgeswitch` | Ubiquiti EdgeSwitch | `show running-config` |
+| `ubiquiti_unifiswitch` | Ubiquiti UniFi Switch | `show running-config` |
+| `cisco_ios` | Cisco IOS | `show running-config` |
+| `cisco_xe` | Cisco IOS-XE | `show running-config` |
+| `cisco_nxos` | Cisco NX-OS | `show running-config` |
+| `cisco_asa` | Cisco ASA | `show running-config` |
+| `fortinet` | FortiGate / FortiOS | `show full-configuration` |
+| `hp_procurve` | Aruba / HPE ProCurve | `show running-config` |
+| `juniper_junos` | Juniper JunOS | `show configuration` |
+| `paloalto_panos` | Palo Alto PAN-OS | `show config running` |
+| `arista_eos` | Arista EOS | `show running-config` |
+| `linux` | Linux server | `cat /etc/network/interfaces` |
+
+All types use [Netmiko](https://github.com/ktbyers/netmiko) for SSH transport.
 
 ## No devices yet? Try demo mode
 
